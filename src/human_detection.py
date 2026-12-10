@@ -84,6 +84,7 @@ def main():
         relay.write(RELAY_STOP)
         relay.flush()
 
+        stop_latched = False
         while True:
             ok, frame = camera.read()
             if not ok:
@@ -98,11 +99,11 @@ def main():
                 args.nms,
             )
             person_present = bool(detections)
+            if person_present:
+                stop_latched = True
 
-            # Send a fresh command on every frame so the Arduino watchdog can
-            # stop the output if camera processing or serial communication ends.
-            relay.write(RELAY_STOP if person_present else RELAY_RUN)
-            relay.flush()
+            # A detection latches the stop. Require an explicit operator reset
+            # after the camera view is clear; never resume automatically.
 
             for (x, y, box_width, box_height), confidence in detections:
                 cv2.rectangle(frame, (x, y), (x + box_width, y + box_height), (0, 0, 255), 2)
@@ -116,11 +117,22 @@ def main():
                     2,
                 )
 
-            state = "PERSON DETECTED - STOP SIGNAL" if person_present else "No person detected"
+            if person_present:
+                state = "PERSON DETECTED - STOP LATCHED"
+            elif stop_latched:
+                state = "AREA CLEAR - press r to re-arm"
+            else:
+                state = "AREA CLEAR - robot enabled"
             cv2.putText(frame, state, (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (20, 20, 20), 2)
             cv2.imshow("Robotics Safety Sensor", frame)
-            if cv2.waitKey(1) & 0xFF == ord("q"):
+            key = cv2.waitKey(1) & 0xFF
+            if key == ord("r") and not person_present:
+                stop_latched = False
+            elif key == ord("q"):
                 break
+
+            relay.write(RELAY_STOP if stop_latched else RELAY_RUN)
+            relay.flush()
     finally:
         # Request stop on normal exit or processing error. Verify the relay's
         # active level and wiring before connecting it to any equipment.
