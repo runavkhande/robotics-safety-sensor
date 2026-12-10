@@ -1,6 +1,6 @@
 # Robotics Safety Sensor
 
-A collaborative four-person project that uses a USB camera and computer vision to detect people in a robotics work area. The report describes sending the detection status from a computer to an Arduino Uno, which controls a relay to request a stop.
+This is a group project made by four people. It uses a USB camera and computer vision to detect people in a robotics work area. The report describes sending the detection status from a computer to an Arduino Uno, which controls a relay to request a stop.
 
 ## Project files
 
@@ -8,8 +8,8 @@ A collaborative four-person project that uses a USB camera and computer vision t
 - `src/arduino_relay_controller.ino` — reconstructed Arduino Uno reference implementation for receiving status messages and driving a relay output.
 - `assets/block-diagram.jpg` — system block diagram extracted from the report.
 - `assets/circuit-diagram.jpg` — Arduino Uno and relay circuit diagram extracted from the report.
-- ssets/rotary-sensor-board.jpg — close-up of the rotary sensor board.
-- ssets/rotary-sensor-board-closeup-1.jpg and ssets/rotary-sensor-board-closeup-2.jpg — additional prototype board details.
+- `assets/rotary-sensor-board.jpg` — close-up of the rotary sensor board.
+- `assets/rotary-sensor-board-closeup-1.jpg` and `assets/rotary-sensor-board-closeup-2.jpg` — additional prototype board details.
 - `requirements.txt` — Python packages used by the reference implementation.
 
 ## Source notes
