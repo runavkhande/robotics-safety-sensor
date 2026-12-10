@@ -8,6 +8,8 @@ This is a group project made by four people. It uses a USB camera and computer v
 - `src/arduino_relay_controller.ino` — reconstructed Arduino Uno reference implementation for receiving status messages and driving a relay output.
 - `assets/block-diagram.jpg` — system block diagram extracted from the report.
 - `assets/circuit-diagram.jpg` — Arduino Uno and relay circuit diagram extracted from the report.
+- `assets/arduino-relay-enclosure-1.png` — Arduino Uno and relay module mounted in the project enclosure.
+- `assets/arduino-relay-enclosure-2.png` — second view of the Arduino and relay enclosure.
 - `assets/rotary-sensor-board.jpg` — close-up of the rotary sensor board.
 - `assets/rotary-sensor-board-closeup-1.jpg` and `assets/rotary-sensor-board-closeup-2.jpg` — additional prototype board details.
 - `requirements.txt` — Python packages used by the reference implementation.
@@ -36,5 +38,7 @@ Press `q` in the preview window to quit. On exit or a camera-processing error, t
 ## Safety
 
 This is an educational prototype, not a certified safety system. Camera detection can miss people, and relay failures or wiring errors can leave equipment energized. Do not use this project as the sole protection for people working near robots. Use a certified safety-rated interlock and have the relay polarity, wiring, and stop behavior reviewed by a qualified supervisor before any hardware demonstration.
+
+
 
 
